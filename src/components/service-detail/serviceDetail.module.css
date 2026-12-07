@@ -1,0 +1,228 @@
+.hero {
+  padding-block: var(--space-10) var(--space-12);
+  background: var(--gradient-hero-wash);
+}
+
+.heroGrid {
+  margin-top: var(--space-6);
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  max-width: 720px;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: var(--space-12);
+  padding-block: var(--space-12) var(--space-16);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.h2 {
+  margin-bottom: var(--space-5);
+  font-size: 28px;
+  line-height: 36px;
+}
+
+.checks,
+.crosses,
+.bookList {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checks {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.checks li,
+.crosses li,
+.bookList li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.checks svg,
+.bookList svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+  color: var(--color-success);
+}
+
+.cant {
+  padding: var(--space-6);
+  border-radius: var(--radius-card);
+  background: var(--color-lavender-50);
+}
+
+.crosses svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+  color: var(--color-emergency);
+}
+
+.emergency {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  color: var(--color-emergency);
+  font-weight: var(--font-weight-medium);
+}
+
+.doctors,
+.related {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+
+.disclaimer {
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-hairline);
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.aside {
+  position: relative;
+}
+
+.bookCard {
+  position: sticky;
+  top: calc(var(--navbar-height) + 24px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+
+.bookLabel {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.price {
+  font-family: var(--font-family-heading);
+  font-size: 48px;
+  line-height: 1;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-navy-900);
+}
+
+.bookMeta,
+.bookNote {
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.bookList {
+  margin-block: var(--space-2);
+  font-size: 15px;
+}
+
+.bookNote {
+  text-align: center;
+}
+
+.relatedTitle {
+  margin-bottom: var(--space-8);
+  font-size: 32px;
+  line-height: 40px;
+}
+
+.all {
+  margin-top: var(--space-8);
+  text-align: center;
+  font-weight: var(--font-weight-medium);
+}
+
+.mobileBar {
+  display: none;
+}
+
+@media (max-width: 992px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .aside {
+    display: none;
+  }
+
+  .doctors,
+  .related {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mobileBar {
+    position: sticky;
+    bottom: 0;
+    z-index: calc(var(--z-navbar) - 2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-3) var(--container-padding);
+    border-top: 1px solid var(--color-hairline);
+    background: var(--color-white);
+    box-shadow: 0 -8px 24px rgba(15, 30, 74, 0.08);
+  }
+}
+
+@media (max-width: 576px) {
+  .checks,
+  .doctors,
+  .related {
+    grid-template-columns: 1fr;
+  }
+}
+
+.countryPrices {
+  margin: 12px 0 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--color-surface, #f6f4fb);
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+.countryPrices div {
+  display: flex;
+  justify-content: space-between;
+}
+.countryPrices dt {
+  color: var(--color-text-secondary, #4b5675);
+}
+.countryPrices dd {
+  margin: 0;
+  font-weight: 600;
+}

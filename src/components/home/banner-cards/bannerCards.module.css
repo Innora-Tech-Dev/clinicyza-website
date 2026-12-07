@@ -1,0 +1,121 @@
+.section {
+  padding-block: var(--space-12) 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+}
+
+.single {
+  grid-template-columns: 1fr;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-10);
+  border-radius: var(--radius-xl);
+}
+
+.navy {
+  background: var(--color-navy-900);
+  color: var(--color-lavender-200);
+}
+
+.lavender {
+  background: var(--color-lavender);
+  color: var(--color-navy-600);
+}
+
+.white {
+  border: 1px solid var(--color-hairline);
+  background: var(--color-white);
+  color: var(--color-navy-600);
+}
+
+.eyebrow {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-eyebrow);
+  text-transform: uppercase;
+}
+
+.headline {
+  max-width: 560px;
+  font-size: 36px;
+  line-height: 44px;
+}
+
+.navy .headline {
+  color: var(--color-white);
+}
+
+.navy .headline :global(.accent) {
+  color: var(--color-lavender-300);
+}
+
+.body {
+  max-width: 520px;
+  font-size: 17px;
+}
+
+.button {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding: 12px 22px;
+  border-radius: var(--radius-full);
+  background: var(--color-navy-900);
+  color: var(--color-white);
+  font-weight: var(--font-weight-semibold);
+}
+
+.button:hover {
+  color: var(--color-white);
+  background: var(--color-navy-800);
+}
+
+.navy .button {
+  background: var(--color-lavender);
+  color: var(--color-navy-900);
+}
+
+.navy .button:hover {
+  background: var(--color-white);
+  color: var(--color-navy-900);
+}
+
+.ring {
+  position: absolute;
+  right: -80px;
+  bottom: -120px;
+  width: 320px;
+  height: 320px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.25;
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: var(--space-6);
+  }
+
+  .headline {
+    font-size: 28px;
+    line-height: 34px;
+  }
+}

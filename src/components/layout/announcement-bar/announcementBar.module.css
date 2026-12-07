@@ -1,0 +1,71 @@
+.bar {
+  position: relative;
+  overflow: hidden;
+  height: 40px;
+  background: var(--color-navy-900);
+  color: var(--color-white);
+  font-size: 13px;
+  font-weight: var(--font-weight-medium);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  animation: scroll var(--duration, 30s) linear infinite;
+}
+
+.bar:hover .track,
+.bar:focus-within .track {
+  animation-play-state: paused;
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 28px;
+  white-space: nowrap;
+}
+
+.item a {
+  color: var(--color-white);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.4);
+  text-underline-offset: 3px;
+}
+
+.item a:hover {
+  color: var(--color-lavender-200);
+}
+
+.spark {
+  color: var(--color-lavender-300);
+  font-size: 12px;
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .list:last-child {
+    display: none;
+  }
+}

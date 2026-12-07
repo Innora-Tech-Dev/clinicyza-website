@@ -1,8 +1,7 @@
-import { PRICING } from "@/constants/constants";
 import PageHero from "@/components/shared/page-hero/PageHero";
 import { Accent } from "@/ui-components/typography/SectionHeading";
 
-export default function Hero() {
+export default function Hero({ averageWaitMinutes }) {
   return (
     <PageHero
       current="Book consultation"
@@ -12,7 +11,7 @@ export default function Hero() {
           See a doctor in <Accent>minutes</Accent>.
         </>
       }
-      subtitle={`Three quick steps. Average wait under ${PRICING.averageWaitMinutes} minutes — you only pay once a doctor accepts.`}
+      subtitle={`Choose what you need and when. Urgent appointments usually start within ${averageWaitMinutes} minutes to an hour.`}
     />
   );
 }

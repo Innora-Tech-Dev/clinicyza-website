@@ -1,28 +1,24 @@
+import { HOW_IT_WORKS } from "@/data/home";
 import IconTile from "@/ui-components/icons/IconTile";
 import SectionHeading, { Accent } from "@/ui-components/typography/SectionHeading";
 import styles from "./howItWorks.module.css";
 
-const STEPS = [
-  { icon: "message", title: "Tell us what's wrong", text: "Pick a service and answer a few short questions — it takes two minutes." },
-  { icon: "video", title: "See a doctor by video", text: "An EU-licensed doctor calls you, usually within 15 minutes, in your language." },
-  { icon: "pill", title: "Get your treatment", text: "Prescriptions go straight to your pharmacy; certificates arrive by email." },
-];
-
+/** How it works — 4 steps, including messaging your doctor after the visit (spec M3). */
 export default function HowItWorks() {
   return (
-    <section className="section">
+    <section className="section section-surface">
       <div className="container">
         <SectionHeading
           eyebrow="How it works"
           title={
             <>
-              Healthcare that <Accent>travels</Accent> with you.
+              From symptom to treatment in <Accent>four</Accent> steps.
             </>
           }
-          subtitle="No waiting rooms, no phone queues. Three simple steps from symptom to treatment."
+          subtitle="No waiting rooms, no phone queues."
         />
         <ol className={styles.steps}>
-          {STEPS.map((step, index) => (
+          {HOW_IT_WORKS.map((step, index) => (
             <li key={step.title} className={styles.step}>
               <div className={styles.top}>
                 <IconTile name={step.icon} size="lg" />

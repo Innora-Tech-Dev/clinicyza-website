@@ -53,11 +53,77 @@
   background: radial-gradient(circle at 50% 40%, var(--color-lavender-200), transparent 70%);
 }
 
-.doctor {
+/* Doctor portrait placeholder — replace with real photography when available */
+.doctorPhoto {
   position: absolute;
   top: 0;
-  left: 12%;
+  left: 14%;
   width: 300px;
+  height: 380px;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(160deg, var(--color-lavender-200) 0%, var(--color-violet) 120%);
+  box-shadow: var(--shadow-card);
+}
+
+.doctorInitials {
+  position: absolute;
+  inset: 0 0 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-family-heading);
+  font-size: 96px;
+  font-weight: var(--font-weight-semibold);
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: -0.04em;
+}
+
+.doctorTag {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px;
+  border-radius: var(--radius-card);
+  background: rgba(255, 255, 255, 0.94);
+  font-size: 14px;
+  color: var(--color-navy-600);
+}
+
+.doctorTag strong {
+  font-size: 16px;
+  color: var(--color-navy-900);
+}
+
+.floatTop {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 18px;
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-family-heading);
+  font-size: 26px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-navy-900);
+}
+
+.rating svg {
+  color: var(--color-warning);
 }
 
 .toast {

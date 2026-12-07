@@ -34,6 +34,7 @@ export default function PhoneField({
           defaultValue={dialCode ? undefined : defaultDialCode}
           onChange={onDialCodeChange}
           popupMatchSelectWidth={false}
+          style={{ width: 108, flex: "0 0 108px" }}
         />
         <Input
           id={id}
@@ -41,6 +42,7 @@ export default function PhoneField({
           inputMode="tel"
           autoComplete="tel-national"
           status={status === "error" ? "error" : undefined}
+          style={{ flex: 1, minWidth: 0 }}
           {...inputProps}
         />
       </Space.Compact>

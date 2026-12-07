@@ -1,9 +1,9 @@
 import Services from "@/pages-files/Services";
-import { PRICING } from "@/constants/constants";
 
 export const metadata = {
-  title: "Services & pricing",
-  description: `Online doctor consultations, prescriptions and sick notes from ${PRICING.currency}${PRICING.consultationFrom}.`,
+  title: "Services & prices",
+  description: "Online doctor consultations, prescriptions, sick notes and specialist care at fixed prices, with EU-licensed doctors.",
+  alternates: { canonical: "/services" },
 };
 
 export default function ServicesPage() {

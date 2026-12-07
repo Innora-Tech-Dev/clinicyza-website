@@ -61,7 +61,7 @@
 
 .success {
   background: var(--color-success-bg);
-  color: var(--color-success);
+  color: #12704b; /* darker than --color-success for 4.5:1 text contrast on the light green */
 }
 
 .warning {

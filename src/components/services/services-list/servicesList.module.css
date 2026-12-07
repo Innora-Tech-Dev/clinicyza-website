@@ -4,11 +4,33 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  margin-bottom: var(--space-10);
+  margin-bottom: var(--space-6);
+}
+
+.tabs {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.sort {
+  width: 200px;
+  height: 48px;
+}
+
+.count {
+  margin-bottom: var(--space-6);
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
 }
 
 .search {
-  width: 340px;
+  width: 300px;
   max-width: 100%;
 }
 

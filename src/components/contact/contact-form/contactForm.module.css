@@ -27,3 +27,32 @@
     grid-template-columns: 1fr;
   }
 }
+
+.warning {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.error {
+  margin-bottom: var(--space-4);
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-emergency-bg);
+  color: var(--color-emergency);
+}
+
+.sentIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-full);
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}

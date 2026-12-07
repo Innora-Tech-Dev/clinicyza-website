@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Collapse } from "antd";
 import { Minus, Plus } from "lucide-react";
 import styles from "./feedback.module.css";
@@ -7,12 +8,18 @@ import styles from "./feedback.module.css";
 /**
  * FAQ accordion — items = [{ key, question, answer }].
  * Open item shows a navy "−", closed items a lavender "+".
+ * One item open at a time, controlled here: antd's own `accordion` mode adds role="tablist"
+ * to a list of buttons, which is invalid ARIA (Lighthouse accessibility).
  */
 export default function Accordion({ items = [], defaultActiveKey, accordion = true, className = "" }) {
+  const [active, setActive] = useState(() => {
+    const k = defaultActiveKey ?? items[0]?.key;
+    return k == null ? [] : [k];
+  });
   return (
     <Collapse
-      accordion={accordion}
-      defaultActiveKey={defaultActiveKey ?? items[0]?.key}
+      activeKey={active}
+      onChange={(keys) => setActive(accordion ? keys.filter((k) => !active.includes(k)).slice(-1) : keys)}
       expandIconPlacement="end"
       bordered={false}
       className={`${styles.accordion} ${className}`}

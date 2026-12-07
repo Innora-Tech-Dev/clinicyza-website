@@ -32,3 +32,9 @@
     grid-template-columns: 1fr;
   }
 }
+
+.tabs {
+  max-width: 100%;
+  margin-bottom: var(--space-8);
+  overflow-x: auto;
+}

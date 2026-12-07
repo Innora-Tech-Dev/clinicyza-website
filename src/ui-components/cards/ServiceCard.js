@@ -1,4 +1,4 @@
-import { PRICING } from "@/constants/constants";
+import { CURRENCY_SYMBOL } from "@/constants/constants";
 import Button from "@/ui-components/buttons/Button";
 import StatusPill from "@/ui-components/badges/StatusPill";
 import CardMedia from "./CardMedia";
@@ -28,7 +28,7 @@ export default function ServiceCard({
         <p className={styles.text}>{description}</p>
         <div className={styles.footer}>
           <span className={styles.price}>
-            {PRICING.currency}
+            {CURRENCY_SYMBOL}
             {price}
           </span>
           <div className={styles.actions}>

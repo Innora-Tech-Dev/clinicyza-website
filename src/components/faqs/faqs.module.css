@@ -1,0 +1,36 @@
+.browser {
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.tabs {
+  max-width: 100%;
+  overflow-x: auto;
+  align-self: flex-start;
+}
+
+.search {
+  width: 100%;
+}
+
+.count {
+  margin-bottom: var(--space-4);
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+}
+
+.help {
+  max-width: 880px;
+  margin: var(--space-12) auto 0;
+  padding: var(--space-6);
+  border-radius: var(--radius-card);
+  background: var(--color-lavender-50);
+  text-align: center;
+}

@@ -1,8 +1,7 @@
-import { PRICING } from "@/constants/constants";
 import PageHero from "@/components/shared/page-hero/PageHero";
 import { Accent } from "@/ui-components/typography/SectionHeading";
 
-export default function Hero() {
+export default function Hero({ consultationFrom }) {
   return (
     <PageHero
       current="Services"
@@ -12,7 +11,7 @@ export default function Hero() {
           Care for <Accent>everyday</Accent> health.
         </>
       }
-      subtitle={`Clear prices from ${PRICING.currency}${PRICING.consultationFrom}. If our doctor can't help, you don't pay.`}
+      subtitle={`Clear, fixed prices from €${consultationFrom}. If our doctor can't help online, you're refunded.`}
     />
   );
 }

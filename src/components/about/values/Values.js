@@ -3,8 +3,8 @@ import SectionHeading, { Accent } from "@/ui-components/typography/SectionHeadin
 import styles from "./values.module.css";
 
 const VALUES = [
-  { icon: "shield", title: "Safe by default", text: "EU-licensed doctors, encrypted video and GDPR-compliant data stored on EU servers only." },
-  { icon: "clock", title: "Fast, not rushed", text: "Average wait under 15 minutes — with the time you need once you're with the doctor." },
+  { icon: "shield", title: "Safe by default", text: "EU-licensed doctors, encrypted video and GDPR-compliant data handling." },
+  { icon: "clock", title: "Fast, not rushed", text: "Same-day appointments — with the time you need once you're with the doctor." },
   { icon: "globe", title: "In your language", text: "Doctors who speak Italian, Spanish, French, German, Portuguese and English." },
   { icon: "heart", title: "Human first", text: "Clear prices, no upselling, and health data never used for advertising." },
 ];

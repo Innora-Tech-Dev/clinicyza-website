@@ -8,7 +8,7 @@ export default function TestimonialCard({ rating = 5, verified = true, quote, na
   return (
     <article className={`${styles.card} ${styles.padded}`}>
       <div className={styles.metaRow}>
-        <span className={styles.stars} aria-label={`${rating} out of 5 stars`}>
+        <span className={styles.stars} role="img" aria-label={`${rating} out of 5 stars`}>
           {Array.from({ length: 5 }, (_, i) => (
             <Star key={i} size={16} strokeWidth={0} fill={i < rating ? "#E8A33D" : "#E9E4F5"} />
           ))}

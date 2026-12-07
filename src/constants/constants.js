@@ -46,38 +46,57 @@ export const ROUTES = {
   home: "/",
   about: "/about",
   services: "/services",
+  service: (slug) => `/services/${slug}`,
+  blog: "/blog",
+  post: (slug) => `/blog/${slug}`,
+  faqs: "/faqs",
   contact: "/contact",
   appointment: "/appointment",
   doctorRegistration: "/doctor-registeration",
   login: `${env.portalUrl}/patient/login`,
+  signup: `${env.portalUrl}/patient/signup`,
+  doctorLogin: `${env.portalUrl}/doctor/login`,
   privacy: "/privacy",
   terms: "/terms",
   cookies: "/cookies",
+  refunds: "/refunds",
+  telemedicineConsent: "/telemedicine-consent",
 };
 
+/* Main navigation. "Services" opens the mega-menu (data/services.js). */
 export const NAV_LINKS = [
-  { label: "Home", href: ROUTES.home },
-  { label: "Services", href: ROUTES.services },
+  { label: "Services", href: ROUTES.services, mega: true },
   { label: "About", href: ROUTES.about },
-  { label: "Contact", href: ROUTES.contact },
+  { label: "Blog", href: ROUTES.blog },
+  { label: "FAQs", href: ROUTES.faqs },
   { label: "For doctors", href: ROUTES.doctorRegistration },
+  { label: "Contact", href: ROUTES.contact },
+];
+
+export const LOGIN_LINKS = [
+  { label: "Patient login", description: "Appointments, prescriptions, messages", href: ROUTES.login, icon: "user" },
+  { label: "Doctor login", description: "Schedule and consultations", href: ROUTES.doctorLogin, icon: "stetho" },
 ];
 
 export const FOOTER_LINKS = [
   {
-    title: "Care",
+    title: "Services",
     links: [
-      { label: "Services & pricing", href: ROUTES.services },
+      { label: "All services & prices", href: ROUTES.services },
+      { label: "Video GP consultation", href: ROUTES.service("gp-video") },
+      { label: "Repeat prescription", href: ROUTES.service("repeat-prescription") },
+      { label: "Sick note", href: ROUTES.service("sick-note") },
       { label: "Book consultation", href: ROUTES.appointment },
-      { label: "Patient login", href: ROUTES.login },
     ],
   },
   {
     title: "Company",
     links: [
       { label: "About us", href: ROUTES.about },
-      { label: "Contact", href: ROUTES.contact },
+      { label: "Blog", href: ROUTES.blog },
+      { label: "FAQs", href: ROUTES.faqs },
       { label: "Join as a doctor", href: ROUTES.doctorRegistration },
+      { label: "Contact", href: ROUTES.contact },
     ],
   },
   {
@@ -86,16 +105,36 @@ export const FOOTER_LINKS = [
       { label: "Privacy policy", href: ROUTES.privacy },
       { label: "Terms of service", href: ROUTES.terms },
       { label: "Cookie policy", href: ROUTES.cookies },
+      { label: "Refund policy", href: ROUTES.refunds },
+      { label: "Telemedicine consent", href: ROUTES.telemedicineConsent },
+    ],
+  },
+  {
+    title: "Portals",
+    links: [
+      { label: "Patient login", href: ROUTES.login },
+      { label: "Create an account", href: ROUTES.signup },
+      { label: "Doctor login", href: ROUTES.doctorLogin },
     ],
   },
 ];
 
 /* ---------- Business ---------- */
-export const PRICING = {
-  currency: "€",
+export const CURRENCY_SYMBOL = "€";
+
+/**
+ * Fallback marketing figures — the live values come from admin System settings
+ * (GET /public/site → settings.general.marketing). Never show these if the API answers.
+ */
+export const DEFAULT_MARKETING = {
   consultationFrom: 35,
   averageWaitMinutes: 15,
+  doctorsCount: 120,
+  countriesCount: 8,
+  patientRating: 4.8,
+  consultationsCount: 25000,
 };
+
 
 export const COUNTRIES = [
   { value: "IT", label: "Italy", dialCode: "+39" },
@@ -120,4 +159,13 @@ export const EMERGENCY = {
 /* ---------- Storage keys ---------- */
 export const STORAGE_KEYS = {
   cookieConsent: "clinicyza_cookie_consent",
+  cookieConsentId: "clinicyza_consent_id",
+  country: "clinicyza_country",
 };
+
+/* Bump when the cookie policy changes — visitors are asked again. */
+export const COOKIE_POLICY_VERSION = "1.0";
+
+/* Shown under medical articles and service pages. */
+export const MEDICAL_DISCLAIMER =
+  "This article is for general information and is not a substitute for medical advice. If you're worried about your health, speak to a doctor. In an emergency call 112.";

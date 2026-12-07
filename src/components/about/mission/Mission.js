@@ -1,11 +1,16 @@
 import { SITE } from "@/constants/constants";
-import { STATS } from "@/data/stats";
+import { MISSION } from "@/data/about";
 import CardMedia from "@/ui-components/cards/CardMedia";
 import Stat from "@/ui-components/stats/Stat";
 import SectionHeading, { Accent } from "@/ui-components/typography/SectionHeading";
 import styles from "./mission.module.css";
 
-export default function Mission() {
+/** Mission & vision, with live figures from admin settings. */
+export default function Mission({ marketing }) {
+  const stats = [
+    { value: `${marketing.doctorsCount}+`, label: "EU-licensed doctors" },
+    { value: String(marketing.patientRating), suffix: "/5", label: "patient rating" },
+  ];
   return (
     <section className="section">
       <div className={`container ${styles.grid}`}>
@@ -22,12 +27,17 @@ export default function Mission() {
             }
           />
           <p className="text-body-lg">
-            Falling ill abroad or simply not getting an appointment shouldn&apos;t mean days of
-            worry. {SITE.name} gives you a licensed doctor on video in minutes, with prescriptions
-            and certificates handled for you.
+            <strong>Mission.</strong> {MISSION.mission}
+          </p>
+          <p className="text-body-lg">
+            <strong>Vision.</strong> {MISSION.vision}
+          </p>
+          <p className="text-body">
+            Falling ill abroad or simply not getting an appointment shouldn&apos;t mean days of worry. {SITE.name} gives you a licensed doctor on video
+            in minutes, with prescriptions and certificates handled for you.
           </p>
           <div className={styles.stats}>
-            {STATS.slice(0, 2).map((stat) => (
+            {stats.map((stat) => (
               <Stat key={stat.label} {...stat} />
             ))}
           </div>

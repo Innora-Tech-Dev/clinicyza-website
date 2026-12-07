@@ -1,14 +1,16 @@
+import { getCountries, getServices, getSite } from "@/lib/content";
 import Hero from "./hero/Hero";
-import BookingForm from "./booking-form/BookingForm";
+import BookingFlow from "./booking-form/BookingFlow";
 
-/** Appointment page — hero + multi-step booking form. */
-export default function AppointmentMain({ initialService }) {
+/** Book appointment (guest flow) — steps 1–2 with live prices and times (M5); payment arrives in M6. */
+export default async function AppointmentMain({ initialService }) {
+  const [site, services, countries] = await Promise.all([getSite(), getServices(), getCountries()]);
   return (
     <>
-      <Hero />
+      <Hero averageWaitMinutes={site.marketing.averageWaitMinutes} />
       <section className="section">
         <div className="container">
-          <BookingForm initialService={initialService} />
+          <BookingFlow initialService={initialService} services={services} countries={countries} />
         </div>
       </section>
     </>

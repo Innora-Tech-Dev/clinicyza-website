@@ -1,7 +1,12 @@
 .section {
-  margin-top: calc(var(--space-12) * -1);
   position: relative;
   z-index: 1;
+  padding-block: var(--space-12);
+}
+
+.overlap {
+  margin-top: calc(var(--space-12) * -1);
+  padding-top: 0;
 }
 
 .band {

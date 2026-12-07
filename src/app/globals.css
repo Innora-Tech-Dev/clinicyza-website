@@ -473,3 +473,139 @@ hr {
 .tabular {
   font-variant-numeric: tabular-nums;
 }
+
+/* Skip link — visible only when focused with the keyboard */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-4);
+  z-index: calc(var(--z-cookie) + 1);
+  padding: 12px 18px;
+  border-radius: var(--radius-full);
+  background: var(--color-navy-900);
+  color: var(--color-white);
+  font-weight: var(--font-weight-semibold);
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+  color: var(--color-white);
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Rich text from the CMS (blog articles, legal documents, service pages) */
+.prose {
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--color-navy-800);
+}
+
+.prose > * + * {
+  margin-top: 1.1em;
+}
+
+.prose h2 {
+  margin-top: 1.8em;
+  font-size: 30px;
+  line-height: 38px;
+  scroll-margin-top: calc(var(--navbar-height) + 24px);
+}
+
+.prose h3 {
+  margin-top: 1.5em;
+  font-size: 22px;
+  line-height: 30px;
+  scroll-margin-top: calc(var(--navbar-height) + 24px);
+}
+
+.prose h4 {
+  margin-top: 1.3em;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+}
+
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose blockquote {
+  margin-inline: 0;
+  padding: var(--space-2) var(--space-6);
+  border-left: 3px solid var(--color-violet);
+  font-family: var(--font-family-accent);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--color-navy-900);
+}
+
+.prose aside {
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-card);
+  background: var(--color-lavender);
+}
+
+.prose aside[data-callout="warning"] {
+  background: var(--color-warning-bg);
+}
+
+.prose aside[data-callout="danger"] {
+  background: var(--color-emergency-bg);
+}
+
+.prose aside p + p {
+  margin-top: 0.6em;
+}
+
+.prose img {
+  height: auto;
+  border-radius: var(--radius-card);
+}
+
+.prose ins {
+  background: var(--color-success-bg);
+  text-decoration: none;
+}
+
+.prose del {
+  background: var(--color-emergency-bg);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.prose th,
+.prose td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-hairline);
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  .prose {
+    font-size: 16px;
+  }
+
+  .prose h2 {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .prose h3 {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}

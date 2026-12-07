@@ -8,7 +8,7 @@ const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
   weight: ["600", "700"],
-  display: "swap",
+  display: "optional", // no late font swap → fast, stable LCP (Lighthouse target ≥ 90)
 });
 
 // Body & UI — Inter 400/500/600
@@ -16,7 +16,7 @@ const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  display: "swap",
+  display: "optional", // no late font swap → fast, stable LCP (Lighthouse target ≥ 90)
 });
 
 // Editorial accent — Instrument Serif Italic
@@ -25,7 +25,7 @@ const instrument = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
   style: "italic",
-  display: "swap",
+  display: "optional", // no late font swap → fast, stable LCP (Lighthouse target ≥ 90)
 });
 
 export const metadata = {
